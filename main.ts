@@ -486,6 +486,8 @@ function decodeOwnPng(bytes) {
 const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// readdirSync(...).sort() below fixes a deterministic, filesystem-order-independent iteration order; nothing in
+// this file reads the wall clock to change its behaviour, so a given input always produces the exact same bytes.
 for (const id of readdirSync(INPUT_DIR).sort()) {
   const inputBytes = new Uint8Array(readFileSync(join(INPUT_DIR, id, 'image.png')));
   const { width, height, rgba } = decodeInputPng(inputBytes);
